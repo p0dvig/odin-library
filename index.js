@@ -26,16 +26,31 @@ function displayBooksInTable(library) {
 
     library.forEach(book => {
        const row = document.createElement("tr");
+       row.dataset.id = book.id;
+
        const title = document.createElement("td")
        title.textContent = book.title;
+
        const author = document.createElement("td")
        author.textContent = book.author;
+
        const pages = document.createElement("td")
        pages.textContent = book.pageCount;
+
        const read = document.createElement("td")
        read.textContent = book.haveRead;
+
+       const delBook = document.createElement("td");
+       const delBtn = document.createElement("button");
+       delBtn.textContent = "x";
+       delBtn.addEventListener("click", () => {
+        const idx = myLibrary.findIndex(book => book.id === row.dataset.id);
+        myLibrary.splice(idx, 1);
+        displayBooksInTable(myLibrary);
+       });
+       delBook.appendChild(delBtn);
        
-       row.append(title, author, pages, read);
+       row.append(title, author, pages, read, delBook);
        tableBody.appendChild(row);
     });
 }
