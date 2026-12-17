@@ -1,6 +1,9 @@
 console.log("script loaded");
 
 const tableBody = document.querySelector("tbody");
+const dialog = document.querySelector("dialog");
+const form = document.querySelector("form");
+const checkbox = document.querySelector("#read");
 
 const myLibrary = [];
 
@@ -19,6 +22,8 @@ function addBookToLibrary(title, author, pageCount, haveRead) {
 }
 
 function displayBooksInTable(library) {
+    tableBody.replaceChildren();
+
     library.forEach(book => {
        const row = document.createElement("tr");
        const title = document.createElement("td")
@@ -34,6 +39,26 @@ function displayBooksInTable(library) {
        tableBody.appendChild(row);
     });
 }
+
+form.addEventListener("submit", e => {
+    e.preventDefault();
+    
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    const book = new Book(
+        data.title,
+        data.author,
+        data.pages,
+        checkbox.checked
+    );
+
+    myLibrary.push(book);
+    displayBooksInTable(myLibrary);
+
+    form.reset();
+    dialog.requestClose();
+})
 
 addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 609, false);
 addBookToLibrary("Dank Days", "Stoney", 420, true);
