@@ -21,6 +21,10 @@ function addBookToLibrary(title, author, pageCount, haveRead) {
     return newBook;
 }
 
+Book.prototype.updateReadStatus = function() {
+    this.haveRead = !this.haveRead;
+}
+
 function displayBooksInTable(library) {
     tableBody.replaceChildren();
 
@@ -50,7 +54,17 @@ function displayBooksInTable(library) {
        });
        delBook.appendChild(delBtn);
        
-       row.append(title, author, pages, read, delBook);
+       const updateStatus = document.createElement("td");
+       const updateStatusBtn = document.createElement("button");
+       updateStatusBtn.textContent = "update status";
+       updateStatusBtn.addEventListener("click", () => {
+        const book = myLibrary.find(book => book.id === row.dataset.id);
+        book.updateReadStatus();
+        displayBooksInTable(myLibrary);
+       });
+       updateStatus.appendChild(updateStatusBtn);
+
+       row.append(title, author, pages, read, delBook, updateStatus);
        tableBody.appendChild(row);
     });
 }
